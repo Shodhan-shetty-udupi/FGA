@@ -1,0 +1,10 @@
+# Ignore everything
+*
+
+# But not these files/directories
+!.gitignore
+!JSON/
+!JSON/**
+
+# Optionally, keep README or other important files
+!README.md

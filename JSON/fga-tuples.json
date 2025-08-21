@@ -1,0 +1,32 @@
+{
+  "tuples": [
+    {
+      "key": {
+        "user": "okta_org:org1",
+        "relation": "parent_org",
+        "object": "okta_user_profile:profile_1",
+        "condition": null
+      },
+      "timestamp": "2025-08-19T11:48:34.172Z"
+    },
+    {
+      "key": {
+        "user": "okta_org:org1",
+        "relation": "parent_org",
+        "object": "okta_workflow:workflow_1",
+        "condition": null
+      },
+      "timestamp": "2025-08-19T11:48:34.172Z"
+    },
+    {
+      "key": {
+        "user": "user:shodhan",
+        "relation": "super_admin",
+        "object": "okta_org:org1",
+        "condition": null
+      },
+      "timestamp": "2025-08-19T11:48:34.172Z"
+    }
+  ],
+  "continuation_token": ""
+}

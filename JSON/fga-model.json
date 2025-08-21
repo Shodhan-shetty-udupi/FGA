@@ -1,0 +1,3794 @@
+{
+  "authorization_models": [
+    {
+      "id": "01K312J8ZA71216YXGGMK5WFF0",
+      "schema_version": "1.1",
+      "type_definitions": [
+        {
+          "type": "user",
+          "relations": {},
+          "metadata": null
+        },
+        {
+          "type": "okta_org",
+          "relations": {
+            "end_user": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "user_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "groups_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "workflows_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "groups_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "super_admin": {
+              "this": {}
+            },
+            "user_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "workflows_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "relations": {
+              "end_user": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "groups_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "super_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "user_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "workflows_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_user_profile",
+          "relations": {
+            "can_manage_profile": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_reset_password": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_unlock": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            },
+            "users": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_manage_profile": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_reset_password": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_unlock": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_group",
+          "relations": {
+            "can_add_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_delete": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_remove_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_add_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_delete": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_remove_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_workflow",
+          "relations": {
+            "can_activate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_deactivate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_edit": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_view": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_activate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_deactivate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_edit": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_view": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        }
+      ],
+      "conditions": {}
+    },
+    {
+      "id": "01K312HPFXVY94YD6FD2BDVPYG",
+      "schema_version": "1.1",
+      "type_definitions": [
+        {
+          "type": "user",
+          "relations": {},
+          "metadata": null
+        },
+        {
+          "type": "okta_org",
+          "relations": {
+            "end_user": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "user_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "groups_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "workflows_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "groups_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "super_admin": {
+              "this": {}
+            },
+            "user_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "workflows_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "relations": {
+              "end_user": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "groups_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "super_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "user_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "workflows_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_user_profile",
+          "relations": {
+            "can_manage_profile": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_reset_password": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_unlock": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            },
+            "users": {
+              "this": {}
+            },
+            "users_2": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_manage_profile": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_reset_password": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_unlock": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users_2": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_group",
+          "relations": {
+            "can_add_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_delete": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_remove_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_add_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_delete": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_remove_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_workflow",
+          "relations": {
+            "can_activate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_deactivate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_edit": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_view": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_activate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_deactivate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_edit": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_view": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        }
+      ],
+      "conditions": {}
+    },
+    {
+      "id": "01K312DBTSZKA7RBYBT6XQ5AGE",
+      "schema_version": "1.1",
+      "type_definitions": [
+        {
+          "type": "user",
+          "relations": {},
+          "metadata": null
+        },
+        {
+          "type": "okta_org",
+          "relations": {
+            "end_user": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "user_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "groups_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "workflows_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "groups_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "super_admin": {
+              "this": {}
+            },
+            "user_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "workflows_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "relations": {
+              "end_user": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "groups_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "super_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "user_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "workflows_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_user_profile",
+          "relations": {
+            "can_manage_profile": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_reset_password": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_unlock": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            },
+            "users": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_manage_profile": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_reset_password": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_unlock": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_group",
+          "relations": {
+            "can_add_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_delete": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_remove_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_add_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_delete": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_remove_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_workflow",
+          "relations": {
+            "can_activate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_deactivate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_edit": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_view": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_activate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_deactivate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_edit": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_view": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        }
+      ],
+      "conditions": {}
+    },
+    {
+      "id": "01K312AN9HQNEXFDNTG7G5K0HK",
+      "schema_version": "1.1",
+      "type_definitions": [
+        {
+          "type": "user",
+          "relations": {},
+          "metadata": null
+        },
+        {
+          "type": "okta_org",
+          "relations": {
+            "end_user": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "user_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "groups_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "workflows_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "groups_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "super_admin": {
+              "this": {}
+            },
+            "user_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "workflows_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "relations": {
+              "end_user": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "groups_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "super_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "user_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "workflows_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_user_profile",
+          "relations": {
+            "can_manage_profile": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_reset_password": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_unlock": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            },
+            "users": {
+              "this": {}
+            },
+            "users_2": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_manage_profile": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_reset_password": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_unlock": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users_2": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_group",
+          "relations": {
+            "can_add_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_delete": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_remove_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_add_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_delete": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_remove_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_workflow",
+          "relations": {
+            "can_activate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_deactivate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_edit": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_view": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_activate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_deactivate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_edit": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_view": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        }
+      ],
+      "conditions": {}
+    },
+    {
+      "id": "01K3127BCG0PVHJ95EJA61X82R",
+      "schema_version": "1.1",
+      "type_definitions": [
+        {
+          "type": "user",
+          "relations": {},
+          "metadata": null
+        },
+        {
+          "type": "okta_org",
+          "relations": {
+            "end_user": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "user_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "groups_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "workflows_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "groups_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "super_admin": {
+              "this": {}
+            },
+            "user_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "workflows_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "relations": {
+              "end_user": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "groups_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "super_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "user_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "workflows_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_user_profile",
+          "relations": {
+            "can_manage_profile": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_reset_password": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_unlock": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            },
+            "users": {
+              "this": {}
+            },
+            "users_1": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_manage_profile": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_reset_password": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_unlock": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users_1": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_group",
+          "relations": {
+            "can_add_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_delete": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_remove_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_add_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_delete": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_remove_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_workflow",
+          "relations": {
+            "can_activate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_deactivate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_edit": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_view": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_activate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_deactivate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_edit": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_view": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        }
+      ],
+      "conditions": {}
+    },
+    {
+      "id": "01K3124XM1R5S6FCNNMVPH87F0",
+      "schema_version": "1.1",
+      "type_definitions": [
+        {
+          "type": "user",
+          "relations": {},
+          "metadata": null
+        },
+        {
+          "type": "okta_org",
+          "relations": {
+            "end_user": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "user_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "groups_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "workflows_admin"
+                    }
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "groups_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "super_admin": {
+              "this": {}
+            },
+            "user_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            },
+            "workflows_admin": {
+              "union": {
+                "child": [
+                  {
+                    "this": {}
+                  },
+                  {
+                    "computedUserset": {
+                      "object": "",
+                      "relation": "super_admin"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "relations": {
+              "end_user": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "groups_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "super_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "user_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "workflows_admin": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_user_profile",
+          "relations": {
+            "can_manage_profile": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_reset_password": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_unlock": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "user_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "end_user"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            },
+            "users": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_manage_profile": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_reset_password": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_unlock": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              },
+              "users": {
+                "directly_related_user_types": [
+                  {
+                    "type": "user",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_group",
+          "relations": {
+            "can_add_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_delete": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_remove_member": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "groups_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_add_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_delete": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_remove_member": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        },
+        {
+          "type": "okta_workflow",
+          "relations": {
+            "can_activate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_deactivate": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_edit": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "can_view": {
+              "union": {
+                "child": [
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "super_admin"
+                      }
+                    }
+                  },
+                  {
+                    "tupleToUserset": {
+                      "tupleset": {
+                        "object": "",
+                        "relation": "parent_org"
+                      },
+                      "computedUserset": {
+                        "object": "",
+                        "relation": "workflows_admin"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "parent_org": {
+              "this": {}
+            }
+          },
+          "metadata": {
+            "relations": {
+              "can_activate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_deactivate": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_edit": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "can_view": {
+                "directly_related_user_types": [],
+                "module": "",
+                "source_info": null
+              },
+              "parent_org": {
+                "directly_related_user_types": [
+                  {
+                    "type": "okta_org",
+                    "condition": ""
+                  }
+                ],
+                "module": "",
+                "source_info": null
+              }
+            },
+            "module": "",
+            "source_info": null
+          }
+        }
+      ],
+      "conditions": {}
+    }
+  ],
+  "continuation_token": ""
+}
