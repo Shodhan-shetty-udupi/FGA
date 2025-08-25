@@ -2,30 +2,48 @@
   "tuples": [
     {
       "key": {
-        "user": "okta_org:org1",
-        "relation": "parent_org",
-        "object": "okta_user_profile:profile_1",
+        "user": "user:Shashanka",
+        "relation": "owner",
+        "object": "document:doc1",
         "condition": null
       },
-      "timestamp": "2025-08-19T11:48:34.172Z"
+      "timestamp": "2025-08-25T06:47:18.426Z"
     },
     {
       "key": {
-        "user": "okta_org:org1",
-        "relation": "parent_org",
-        "object": "okta_workflow:workflow_1",
+        "user": "folder:parent_folder",
+        "relation": "parent",
+        "object": "folder:folder1",
         "condition": null
       },
-      "timestamp": "2025-08-19T11:48:34.172Z"
+      "timestamp": "2025-08-21T05:18:31.366Z"
+    },
+    {
+      "key": {
+        "user": "user:pavan",
+        "relation": "viewer",
+        "object": "folder:parent_folder",
+        "condition": null
+      },
+      "timestamp": "2025-08-21T05:45:00.235Z"
     },
     {
       "key": {
         "user": "user:shodhan",
-        "relation": "super_admin",
-        "object": "okta_org:org1",
+        "relation": "owner",
+        "object": "folder:folder1",
         "condition": null
       },
-      "timestamp": "2025-08-19T11:48:34.172Z"
+      "timestamp": "2025-08-21T05:17:42.567Z"
+    },
+    {
+      "key": {
+        "user": "folder:parent_folder",
+        "relation": "parent",
+        "object": "document:doc1",
+        "condition": null
+      },
+      "timestamp": "2025-08-25T06:53:07.456Z"
     }
   ],
   "continuation_token": ""
