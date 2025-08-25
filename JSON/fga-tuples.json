@@ -18,6 +18,15 @@
       },
       "timestamp": "2025-08-21T05:18:31.366Z"
     },
+        {
+      "key": {
+        "user": "folder:parent_folder1",
+        "relation": "parent",
+        "object": "folder:folder1",
+        "condition": null
+      },
+      "timestamp": "2025-08-21T05:18:31.366Z"
+    },
     {
       "key": {
         "user": "user:pavan",
